@@ -1,0 +1,8 @@
+bin/
+obj/
+.local/
+.env
+.vs/
+*.user
+TestResults/
+Kanban-9.zip

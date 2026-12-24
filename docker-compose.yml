@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: board
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-board_demo_only}
+    volumes:
+      - data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "board"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  app:
+    build: .
+    environment:
+      DB: Host=db;Database=board;Username=board;Password=${DB_PASSWORD:-board_demo_only}
+      TrustedProxy: 172.29.109.10
+    depends_on:
+      db:
+        condition: service_healthy
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on: [app]
+    ports:
+      - "127.0.0.1:8090:8090"
+      - "0.0.0.0:8091:8091"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      default:
+        ipv4_address: 172.29.109.10
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.29.109.0/24
+volumes:
+  data:

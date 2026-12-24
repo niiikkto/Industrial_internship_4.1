@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+:root{font:14px/1.5 "Segoe UI",Arial,sans-serif;color:#202942;background:#f3f5fa;--blue:#4846cb;--line:#dde2ed}
+body,h1,h2,p{margin:0}header,.top,.row,nav,#tools,form,.foot,.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#17213b;color:white;padding:0 3vw;gap:3vw}
+strong{font-size:23px;letter-spacing:-1px;display:flex;align-items:center;gap:13px}
+i{width:7px;height:24px;border-radius:4px;background:#65dfbf;box-shadow:-9px 5px #958aff,9px -4px #fff;margin:0 9px}
+button,input,select,textarea{font:inherit;color:inherit;padding:9px 13px;border:1px solid var(--line);border-radius:9px;background:white;min-width:0}
+button{cursor:pointer;font-weight:600}button:hover{border-color:var(--blue);color:var(--blue)}
+nav{gap:4px}nav button{background:none;color:#b9c3dc;padding:22px 13px;border:0;border-bottom:3px solid transparent;border-radius:0}
+nav .active,nav button:hover{color:white;background:#ffffff0b;border-color:#76dfc6}
+#live{margin-left:auto;color:#f8cc85}#live.on{color:#77e6c1}
+main{padding:30px 3vw}.top,.meta,.foot{justify-content:space-between}.top{margin-bottom:24px}
+h1{font-size:30px;letter-spacing:-1px}#user,small,label,.meta,.foot{color:#626d85;font-size:13px}
+.primary,.primary:hover{color:white;background:var(--blue)}.primary:hover{background:#3937ad}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.column{background:#e8ecf4;padding:12px;border-radius:15px;min-height:180px;border:2px solid transparent}
+.column.over{border-color:var(--blue)}
+h2{font-size:16px;margin:2px 3px 15px}h2 span,.tag,.avatar{font-weight:600;font-size:12px;background:#fff;padding:3px 8px;border-radius:7px;margin-left:5px}
+.dot{display:inline-block;width:10px;height:10px;margin-right:8px;border-radius:50%;background:#8c99af}
+.s1{background:#6a61ed}.s2{background:#f2a538}.s3{background:#16ac89}
+.card,.panel,dialog{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 4px #17213b08}
+.card{display:block;width:100%;text-align:left;margin:0 0 10px;padding:15px;font-weight:400;overflow-wrap:anywhere}
+.card:last-child{margin:0}.card[draggable=true]{cursor:grab}.card:hover{box-shadow:0 4px 12px #17213b13}
+.card b{font-size:16px;display:block;margin:11px 0 16px}.tag{margin:0;background:#eeeaff;color:#5647a5}
+.p0{color:#596782}.p1{color:#306bb1}.p2{color:#ae570d}.p3,.danger{color:#bc344f}
+.foot{border-top:1px solid #eef0f6;margin-top:12px;padding-top:12px;gap:6px}
+.avatar{margin:0;border-radius:50%;display:inline-grid;place-items:center;background:#d4ede8;color:#156451;width:27px;height:27px;padding:0}
+.a2,.a5{color:#7441ab;background:#f1ddff}.a4,.a1{color:#355cb0;background:#dce7ff}
+.panel{padding:18px;margin-bottom:16px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
+td,th{padding:12px;border-bottom:1px solid #edf0f7}th{color:#65718a;background:#f6f8fc}tr:hover{background:#f8faff}
+dialog{width:min(580px,95vw);padding:26px;color:inherit}dialog::backdrop{background:#17213b80}#close{float:right;font-size:20px;padding:0 8px}
+label{display:grid;gap:4px}label>*{color:#202942;font-size:14px}
+#edit{display:grid;grid-template-columns:1fr 1fr}.wide{grid-column:1/-1;width:100%}textarea{resize:vertical;flex:1}
+h3{margin:18px 0 8px}.message{background:#f2f5fa;border-radius:10px;padding:12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);border-radius:10px;background:#222944;color:white;padding:14px 22px;z-index:5}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{gap:12px;padding-top:12px}nav{order:3;width:100%;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap;padding:10px}}
+@media(max-width:620px){.grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.column{min-width:90%;scroll-snap-align:start}main{padding:18px 4vw}h1{font-size:25px}#tools>*{max-width:100%}#edit{grid-template-columns:1fr}dialog{padding:16px}.column{padding:9px}#tools{gap:7px}input[type=search]{width:150px}}

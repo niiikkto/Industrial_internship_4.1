@@ -1,0 +1,18 @@
+name: Kanban
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build -c Release
+      - run: docker compose up -d --build
+      - run: curl --retry 30 --retry-delay 2 --retry-all-errors -fsS http://127.0.0.1:8090/api/board -o /dev/null
+      - run: dotnet test -c Release --no-build
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down
